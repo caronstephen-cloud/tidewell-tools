@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 self-employment tax calculator (free, no sign-up)</title>
+<meta name="description" content="Estimate your 2027 US self-employment tax from your profit: Social Security and Medicare at 15.3% of 92.35% of net earnings, with the 2027 wage base of $192,300.">
+<style>body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1e2622;line-height:1.6}.wrap{max-width:720px;margin:0 auto;padding:28px 22px 60px}
+h1{font-size:29px;line-height:1.25}h2{font-size:20px;margin-top:28px;color:#2f6b4f}table{border-collapse:collapse;width:100%}td,th{border:1px solid #dde3dc;padding:8px;text-align:left}
+.note{color:#5b6573;font-size:14px}.box{background:#f5f7f4;border:1px solid #dde3dc;border-radius:12px;padding:14px;margin:24px 0}a{color:#2f6b4f} label{display:block;margin:12px 0}input{display:block;font-size:16px;padding:8px;margin-top:4px;max-width:240px;width:100%;border:1px solid #c9d1c8;border-radius:6px}
+.out{background:#f5f7f4;border:1px solid #dde3dc;border-radius:12px;padding:16px;margin:18px 0}.big{font-size:32px;font-weight:700;color:#2f6b4f}</style></head>
+<body><div class="wrap"><p class="note"><a href="index.html">Tax guides for solo service workers</a></p>
+<h1>2027 self-employment tax calculator</h1>
+<p>Type your expected profit for 2027: what clients pay you, less your business costs and miles. Nothing you type leaves this page.</p>
+<form id="f"><label>Profit from self-employment ($)<input name="profit" type="number" step="100" min="0" value="30000" inputmode="decimal"></label>
+<label>W-2 wages from a job, if any ($)<input name="w2" type="number" step="100" min="0" value="0" inputmode="decimal"></label></form>
+<div class="out" id="out" aria-live="polite"></div>
+<p class="note">This covers self-employment tax only, not income tax, and leaves out the extra 0.9% Medicare tax on high earnings. It's a planning estimate, not tax advice. <a href="self-employment-tax.html">How self-employment tax works</a> · <a href="estimated-tax-dates-2027.html">2027 payment dates</a></p>
+<div class="box"><b>Keep the record as you go.</b> Our free apps for <a href="../apps.html">pet sitters, cleaners, tutors, nannies and other solo trades</a> log each visit's miles and your expenses and keep a running year total. Not sure what to charge? Try the <a href="../sitterlog-rates.html">price per visit calculator</a>.</div></div><script src="setax.js"></script><script>
+(function () {
+  var f = document.getElementById("f"), out = document.getElementById("out");
+  var m = function (x) { return "$" + x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  function run() {
+    try {
+      var e = SETax.estimate(Number(f.elements.profit.value || 0), { w2Wages: Number(f.elements.w2.value || 0) });
+      out.innerHTML = e.owes ? '<div>Estimated 2027 self-employment tax</div><div class="big">' + m(e.total) + '</div><ul>' +
+        '<li>Social Security: ' + m(e.socialSecurity) + '</li><li>Medicare: ' + m(e.medicare) + '</li>' +
+        '<li>Half of it, ' + m(e.halfDeduction) + ', is deducted when income tax is worked out</li>' +
+        '<li>About ' + m(e.quarterly) + ' a quarter, before income tax</li></ul>'
+        : '<p>Below $400 of net earnings, no self-employment tax is due.</p>';
+    } catch (err) { out.textContent = "Check the numbers."; }
+  }
+  f.addEventListener("input", run); run();
+})();
+</script></body></html>

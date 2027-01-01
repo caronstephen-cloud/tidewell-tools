@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much should I charge? A free price calculator for mobile dog groomers</title>
+<meta name="description" content="Free calculator for mobile dog groomers: work back from the pay you want to a price per visit, with your car costs, supplies, payment fees and a tax set-aside.">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does this work out a price?","acceptedAnswer":{"@type":"Answer","text":"It starts from the take-home pay you want, adds back what you'd set aside for taxes, adds your car, supply and yearly costs and your payment fees, then divides by the visits you can do in a year."}},{"@type":"Question","name":"Is the tax share right for me?","acceptedAnswer":{"@type":"Answer","text":"It's your own estimate. Self-employed people in the US pay self-employment tax as well as income tax, so many set aside a share of profit. A tax preparer can tell you the right share for you."}},{"@type":"Question","name":"Does it tell me what others charge?","acceptedAnswer":{"@type":"Answer","text":"No. It shows what you need to charge to earn what you want. Check what mobile dog groomers near you charge before you settle on a price."}}]}</script>
+<style>body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1e2622;line-height:1.55}.wrap{max-width:760px;margin:0 auto;padding:30px 22px 60px}
+h1{font-size:30px;line-height:1.25}h2{font-size:20px;margin-top:28px;color:#a0513a}label{display:block;margin:10px 0;font-size:15px}
+input{display:block;width:100%;max-width:220px;font-size:16px;padding:8px;border:1px solid #c9d1c8;border-radius:6px;margin-top:4px}
+.out{background:#f5f7f4;border:1px solid #dde3dc;border-radius:12px;padding:16px;margin:18px 0}.big{font-size:34px;font-weight:700;color:#a0513a}
+a.go{display:inline-block;background:#a0513a;color:#fff;padding:11px 16px;border-radius:8px;text-decoration:none;font-weight:700}.note{color:#5b6573;font-size:14px}
+.err{color:#a3271d}</style></head><body><div class="wrap">
+<h1>How much should I charge? A price calculator for mobile dog groomers</h1>
+<p>Type the pay you want and what your work costs you. The calculator works back to the price you'd need for each visit. Nothing you type leaves this page.</p>
+<form id="rates"><label>Take-home pay you want for the year, after costs and taxes ($)<input type="number" name="takeHome" min="0" step="100" inputmode="decimal"></label><label>Weeks you'll work in a year<input type="number" name="weeks" min="0" step="1" inputmode="decimal"></label><label>Visits a week<input type="number" name="visitsPerWeek" min="0" step="1" inputmode="decimal"></label><label>Minutes per visit, with travel<input type="number" name="minutes" min="0" step="5" inputmode="decimal"></label><label>Miles you drive per visit<input type="number" name="milesPerVisit" min="0" step="0.5" inputmode="decimal"></label><label>Car cost per mile ($; the 2027 IRS rate is 0.765)<input type="number" name="costPerMile" min="0" step="0.005" inputmode="decimal"></label><label>Supplies per visit ($)<input type="number" name="suppliesPerVisit" min="0" step="0.5" inputmode="decimal"></label><label>Yearly costs: insurance, phone, apps, training ($)<input type="number" name="yearlyCosts" min="0" step="50" inputmode="decimal"></label><label>Share of profit you set aside for taxes (%)<input type="number" name="taxPercent" min="0" step="1" inputmode="decimal"></label><label>Card or payment app fees (%)<input type="number" name="feePercent" min="0" step="0.1" inputmode="decimal"></label></form>
+<div class="out" id="out" aria-live="polite"></div>
+<p><a class="go" href="apps/groomlog/index.html">Track your visits with Groom Log, free</a></p>
+<h2>Questions</h2><h3>How does this work out a price?</h3><p>It starts from the take-home pay you want, adds back what you'd set aside for taxes, adds your car, supply and yearly costs and your payment fees, then divides by the visits you can do in a year.</p><h3>Is the tax share right for me?</h3><p>It's your own estimate. Self-employed people in the US pay self-employment tax as well as income tax, so many set aside a share of profit. A tax preparer can tell you the right share for you.</p><h3>Does it tell me what others charge?</h3><p>No. It shows what you need to charge to earn what you want. Check what mobile dog groomers near you charge before you settle on a price.</p>
+<p class="note">A planning tool, not tax or financial advice. <a href="groomlog.html">About Groom Log</a> · <a href="apps.html">All the apps</a></p>
+</div><script src="rates.js"></script><script>
+(function () {
+  var f = document.getElementById("rates"), out = document.getElementById("out");
+  var start = Object.assign({}, VisitRates.DEFAULTS, { minutes: 90, visitsPerWeek: 15 });
+  Object.keys(start).forEach(function (k) { if (f.elements[k]) f.elements[k].value = start[k]; });
+  var m = function (x) { return "$" + x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  function run() {
+    var input = {};
+    Object.keys(start).forEach(function (k) { input[k] = f.elements[k].value === "" ? NaN : Number(f.elements[k].value); });
+    try {
+      var q = VisitRates.quote(input);
+      out.innerHTML = '<div>Charge at least</div><div class="big">$' + q.perVisitRounded + ' a visit</div>' +
+        '<div>That is ' + m(q.revenue) + ' a year from ' + q.visits.toLocaleString("en-US") + ' visits, or ' + m(q.chargedPerHour) + ' for each hour you work.</div>' +
+        '<ul><li>Car: ' + m(q.carCosts) + '</li><li>Supplies: ' + m(q.supplies) + '</li><li>Payment fees: ' + m(q.fees) + '</li>' +
+        '<li>Set aside for taxes: ' + m(q.taxSetAside) + '</li><li>Your take-home: ' + m(q.takeHomePerHour) + ' an hour</li></ul>';
+    } catch (e) { out.innerHTML = '<p class="err">Check the numbers: ' + e.message.replace(/[<>&]/g, "") + '.</p>'; }
+  }
+  f.addEventListener("input", run); run();
+})();
+</script></body></html>
